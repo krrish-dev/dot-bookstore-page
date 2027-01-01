@@ -4,17 +4,17 @@ Author: Kerols Badr · Group 1 · 1 January 2027
 
 ## 1. Today’s site
 
-The shop’s manually updated book list is out of date. Readers cannot order or request alerts. The lab page has a greeting and footer but an empty `<main>`. The audit found a missing meta description, render-blocking CSS and a zero-second local cache lifetime for `style.css`.
+The shop’s manually updated book list is out of date. Readers cannot order or request alerts. The lab page has a greeting and footer but an empty `<main>`. The live audit found a missing meta description, a broken icon request and a stylesheet that delays the first paint.
 
 ## 2. Lighthouse audit
 
-**Mobile · Chrome Incognito · Lighthouse 13.9.1** · Original lab page on localhost, 1 January 2027. Repeat on GitHub Pages before submission.
+[Live homepage](https://krrish-dev.github.io/dot-bookstore-page/) · Mobile · Chrome Incognito · Lighthouse 13.9.1 · 1 January 2027
 
 | Category | Score | Top finding | Fix or follow-up |
 | --- | ---: | --- | --- |
-| Performance | 100 | `style.css` blocks rendering (estimated saving 160 ms). Local cache lifetime is 0 s. | Test inline hero styles. Cache versioned CSS on the live host. |
+| Performance | 99 | `style.css` blocks rendering (100 ms potential saving). The hero `<h1>` painted at 1.1 s. | Test inlining the small hero styles and deferring nonessential CSS. |
 | Accessibility | 100 | Footer text in `style.css` passes contrast checks. | Keep the contrast and test form labels manually. |
-| Best Practices | 100 | `index.html` declares UTF-8. No console errors. | Keep UTF-8 and check live HTTPS. |
+| Best Practices | 96 | The browser requests `/favicon.ico` and gets HTTP 404. | Add an icon to the project and link it in `index.html` with `href="./favicon.ico"`. |
 | SEO | 90 | `index.html` has no meta description in `<head>`. | Add a short summary of the shop and catalogue. |
 
 ![Lighthouse scores](images/lighthouse-before.png)
@@ -56,7 +56,7 @@ A static site serves ready-made HTML and CSS, so GitHub Pages is enough for Abou
 
 ### 2. Which three problems come first?
 
-The old-site figures in the brief describe a different page from the local audit above. First, HTTP (Best Practices 75) exposes customers’ details in transit, so enforce HTTPS for pages, forms and assets. Second, pale text and unlabelled covers (Accessibility 72) exclude low-vision and screen-reader users, so darken the text and add meaningful alt text to informative covers. Third, the 2.4 MB hero photo contributes to a 7.8 s LCP on phones (Performance 38), so serve smaller responsive WebP images. I would fix the missing description (SEO 80) next to help readers recognise the shop in search results.
+The old-site figures in the brief describe a different page from the live audit above. First, HTTP (Best Practices 75) exposes customers’ details in transit, so enforce HTTPS for pages, forms and assets. Second, pale text and unlabelled covers (Accessibility 72) exclude low-vision and screen-reader users, so darken the text and add meaningful alt text to informative covers. Third, the 2.4 MB hero photo contributes to a 7.8 s LCP on phones (Performance 38), so serve smaller responsive WebP images. I would fix the missing description (SEO 80) next to help readers recognise the shop in search results.
 
 ### 3. What ships first, and how does the team work?
 
