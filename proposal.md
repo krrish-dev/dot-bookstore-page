@@ -23,7 +23,7 @@ The shop’s manually updated book list is out of date. Readers cannot order or 
 
 - With covers loaded, reach 90+ in Mobile Performance and keep Largest Contentful Paint (LCP) ≤ 2.5 s.
 - Raise homepage SEO from 90 to 100.
-- Send exactly one alert per subscriber within five minutes of restocking a test book.
+- Within five minutes of restock, send one email to each active subscriber for that edition. Send none to opted-out readers or subscribers to other editions.
 
 ## 4. Proposed site
 
